@@ -4,6 +4,8 @@ import java.time.Duration;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.Platform;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -14,6 +16,9 @@ import utils.ConfigReader;
 
 /** Selenium does not wait by itself. Every page uses these methods. */
 public abstract class BasePage {
+  /** The key of a shortcut: Command on a Mac, Ctrl on other computers. */
+  protected static final Keys SHORTCUT = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
+
   protected final WebDriver driver;
   protected final WebDriverWait wait;
 
@@ -49,6 +54,12 @@ public abstract class BasePage {
     field.sendKeys(text);
   }
 
+  /** The keys for a time field depend on the language of the browser, so check that the time is really there. */
+  protected void setTime(By locator, String time) {
+    visible(locator).sendKeys(time);
+    wait.until(ExpectedConditions.domPropertyToBe(visible(locator), "value", time));
+  }
+
   /** Waits for the text, then returns the text on the page. The step compares the two. */
   protected String textAfterWait(By locator, String expected) {
     return valueAfterWait(() -> visible(locator).getText(), expected);
@@ -58,6 +69,22 @@ public abstract class BasePage {
   protected String listAfterWait(By locator, String expected) {
     return valueAfterWait(
         () -> driver.findElements(locator).stream().map(WebElement::getText).collect(Collectors.joining(", ")),
+        expected);
+  }
+
+  /** The text inside a field. */
+  protected String fieldAfterWait(By locator, String expected) {
+    return valueAfterWait(() -> visible(locator).getDomProperty("value"), expected);
+  }
+
+  /** The labels of the checked boxes or radio buttons in a group: "A, B, C". */
+  protected String checkedAfterWait(By labels, String expected) {
+    return valueAfterWait(
+        () ->
+            driver.findElements(labels).stream()
+                .filter(label -> label.findElement(By.tagName("input")).isSelected())
+                .map(WebElement::getText)
+                .collect(Collectors.joining(", ")),
         expected);
   }
 
