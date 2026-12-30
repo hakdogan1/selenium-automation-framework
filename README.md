@@ -71,3 +71,7 @@ Logins do not belong in Git, so `configuration.properties` stays on your compute
 Without your own file, the tests use the demo values of the example file.
 
 Change a value for a single run with `-D`, for example `-Dbase.url=http://localhost:3000`.
+
+## License
+
+[MIT](LICENSE)
