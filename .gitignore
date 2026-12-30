@@ -1,8 +1,11 @@
+# Your own settings and logins. Git publishes only configuration.properties.example
+configuration.properties
+.env
+.env.*
+
 target/
 .idea/
 *.iml
-.vscode/
 .DS_Store
-.env
-.env.*
 .allure/
+*.log

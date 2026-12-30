@@ -1,10 +1,20 @@
+# Settings and logins of the tests.
+#
+# FIRST STEP ON YOUR COMPUTER:  configuration.properties.example ==> configuration.properties
+# 1. Copy this file and name the copy configuration.properties.
+# 2. Change your values only in configuration.properties.
+#
+# configuration.properties is in .gitignore, because logins do not belong in Git.
+# Git publishes this example file. It has only the public demo logins of QA Practice.
+# Never write a real password here.
+
 # The site under test
 base.url=https://qapractice.hakdogan.com
 
 # true hides the browser
 headless=false
 
-# The public demo user of the practice pages. Never write a real password here.
+# The public demo user of the practice pages
 user=testaccount@mail.hakdogan.com
 password=Password123!
 

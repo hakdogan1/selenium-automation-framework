@@ -45,7 +45,19 @@ Without Allure, open `target/cucumber-report.html`.
 | `src/test/java/utils` | Browser, settings and the way from the website to the local API |
 | `src/test/java/runners` | Starts Cucumber |
 
-## Settings
+## Settings and logins
 
-The settings are in `src/test/resources/configuration.properties`. Change one for a single run with `-D`, for example `-Dbase.url=http://localhost:3000`.
-The demo users, tokens and database passwords are public and only for practice. Never write a real password in this file.
+**On your computer: `configuration.properties.example` ==> `configuration.properties`**
+
+1. Copy the file: `cp src/test/resources/configuration.properties.example src/test/resources/configuration.properties`
+2. Change your values only in `configuration.properties`.
+
+| File in `src/test/resources` | What is inside | In Git |
+|---|---|---|
+| `configuration.properties` | Your own settings and logins | No, it is in `.gitignore` |
+| `configuration.properties.example` | All settings, with the public demo logins of QA Practice | Yes |
+
+Logins do not belong in Git, so `configuration.properties` stays on your computer. Never write a real password in the example file.
+Without your own file, the tests use the demo values of the example file.
+
+Change a value for a single run with `-D`, for example `-Dbase.url=http://localhost:3000`.

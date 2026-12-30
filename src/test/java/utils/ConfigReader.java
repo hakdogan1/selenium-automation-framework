@@ -4,13 +4,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-/** Reads configuration.properties. */
+/** Reads the settings and logins. The first value it finds wins: -D, configuration.properties, the example file. */
 public final class ConfigReader {
   private static final Properties FILE = load();
 
   private ConfigReader() {}
 
-  /** A value from the command line (-Dheadless=true) wins over the file. */
+  /** A value from the command line (-Dheadless=true) wins over the files. */
   public static String get(String key) {
     String value = System.getProperty(key, FILE.getProperty(key));
     if (value == null || value.isBlank()) {
@@ -19,13 +19,18 @@ public final class ConfigReader {
     return value;
   }
 
+  /** configuration.properties is not in Git. Without it, the tests use the demo values of the example file. */
   private static Properties load() {
-    try (InputStream in = ConfigReader.class.getResourceAsStream("/configuration.properties")) {
-      Properties properties = new Properties();
-      properties.load(in);
-      return properties;
-    } catch (IOException e) {
-      throw new IllegalStateException("Cannot read configuration.properties", e);
+    Properties properties = new Properties();
+    for (String file : new String[] {"/configuration.properties.example", "/configuration.properties"}) {
+      try (InputStream in = ConfigReader.class.getResourceAsStream(file)) {
+        if (in != null) {
+          properties.load(in);
+        }
+      } catch (IOException e) {
+        throw new IllegalStateException("Cannot read " + file, e);
+      }
     }
+    return properties;
   }
 }
