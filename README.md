@@ -23,6 +23,15 @@ UI, API and database tests for [QA Practice](https://qapractice.hakdogan.com) wi
 
 The UI scenarios use the website. All other scenarios use only the API on your computer, never the one on the internet. In the Full Stack scenarios, Selenium sends the requests of the website to it.
 
+## Run the tests on Jenkins
+
+`Jenkinsfile` runs the same tests on a Linux agent with Docker:
+
+1. Starts the practice API and its database with new demo data
+2. Compiles the code in the test image of `ci/Dockerfile` (Java, Maven and Chromium)
+3. Runs the scenarios. `SUITE` is `smoke` for the most important ones or `regression` for all of them
+4. Shows the Cucumber and Allure reports on the page of the build
+
 ## See the report
 
 `mvn allure:serve` opens the Allure report of the last run. The first time it downloads Allure (about 280 MB) into `.allure`.
@@ -44,6 +53,7 @@ Without Allure, open `target/cucumber-report.html`.
 | `src/test/java/hooks` | Screenshot, browser errors and closing the browser |
 | `src/test/java/utils` | Browser, settings and the way from the website to the local API |
 | `src/test/java/runners` | Starts Cucumber |
+| `ci` | The test image for Jenkins |
 
 ## Settings and logins
 
