@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.Platform;
 import org.openqa.selenium.StaleElementReferenceException;
@@ -54,10 +55,17 @@ public abstract class BasePage {
     field.sendKeys(text);
   }
 
-  /** The keys for a time field depend on the language of the browser, so check that the time is really there. */
+  /**
+   * Typed keys give another time in a browser with AM and PM: "22:00" becomes 02:20 PM. So the field gets its value from
+   * JavaScript, with the event that the page waits for.
+   */
   protected void setTime(By locator, String time) {
-    visible(locator).sendKeys(time);
-    wait.until(ExpectedConditions.domPropertyToBe(visible(locator), "value", time));
+    ((JavascriptExecutor) driver)
+        .executeScript(
+            "Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(arguments[0], arguments[1]);"
+                + "arguments[0].dispatchEvent(new Event('input', {bubbles: true}))",
+            visible(locator),
+            time);
   }
 
   /** Waits for the text, then returns the text on the page. The step compares the two. */
