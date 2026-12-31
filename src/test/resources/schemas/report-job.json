@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Report job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jobId", "status", "etaSeconds"],
+  "properties": {
+    "jobId": { "type": "string" },
+    "status": { "enum": ["queued"] },
+    "etaSeconds": { "type": "integer" }
+  }
+}

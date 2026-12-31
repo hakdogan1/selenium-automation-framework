@@ -26,6 +26,7 @@ public class SessionSteps {
   @When("the API user signs in with the password {string}")
   public void signInWith(String password) {
     context.remember(api.signIn(ConfigReader.get("api.user"), password));
+    context.rememberSession(context.answer());
   }
 
   @Then("the token opens the profile of the user")
@@ -37,5 +38,15 @@ public class SessionSteps {
         .statusCode(200)
         .body("id", equalTo(userId))
         .body("email", equalTo(ConfigReader.get("api.user")));
+  }
+
+  @When("the user signs out")
+  public void signOut() {
+    context.remember(api.signOut(context.token()));
+  }
+
+  @Then("the token does not open the profile any more")
+  public void tokenDoesNotOpenProfile() {
+    api.user(context.userId(), context.token()).then().statusCode(401).body("error", equalTo("unauthorized"));
   }
 }

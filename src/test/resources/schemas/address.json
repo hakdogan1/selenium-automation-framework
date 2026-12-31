@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Address",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "street", "city", "postalCode", "country"],
+  "properties": {
+    "id": { "type": "integer" },
+    "type": { "enum": ["shipping", "billing"] },
+    "street": { "type": "string" },
+    "city": { "type": "string" },
+    "postalCode": { "type": "string" },
+    "country": { "type": "string" }
+  }
+}

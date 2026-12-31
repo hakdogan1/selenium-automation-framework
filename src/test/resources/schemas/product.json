@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sku", "name", "category", "price", "currency", "stock", "isActive", "createdAt", "updatedAt"],
+  "properties": {
+    "sku": { "type": "string" },
+    "name": { "type": "string" },
+    "category": { "type": "string" },
+    "price": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string" },
+    "stock": { "type": "integer", "minimum": 0 },
+    "isActive": { "type": "boolean" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" }
+  }
+}

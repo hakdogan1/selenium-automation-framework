@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order list",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data", "page", "limit", "total", "totalPages"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["orderId", "userId", "status", "total", "currency", "createdAt", "updatedAt"],
+        "properties": {
+          "orderId": { "type": "string", "pattern": "^ord-[0-9]+$" },
+          "userId": { "type": "string", "pattern": "^u-[0-9]+$" },
+          "status": { "enum": ["created", "paid", "shipped", "delivered", "cancelled"] },
+          "total": { "type": "number" },
+          "currency": { "type": "string" },
+          "createdAt": { "type": "string" },
+          "updatedAt": { "type": "string" }
+        }
+      }
+    },
+    "page": { "type": "integer" },
+    "limit": { "type": "integer" },
+    "total": { "type": "integer" },
+    "totalPages": { "type": "integer" }
+  }
+}
