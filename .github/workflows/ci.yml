@@ -1,0 +1,52 @@
+# API, database and smoke tests on every change. All scenarios: Actions → CI → Run workflow.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The UI scenarios use the live site, so only one run at a time.
+concurrency:
+  group: ci
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: hakdogan1/qapractice-api
+          path: qapractice-api
+      - name: Start the practice API and its database
+        run: docker compose -f qapractice-api/docker-compose.yml up -d --build --wait
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: Compile
+        run: mvn -B -ntp clean test-compile
+      - name: API, database and smoke scenarios
+        if: github.event_name != 'workflow_dispatch'
+        run: mvn -B -ntp test -Dheadless=true "-Dcucumber.filter.tags=@api or @db or @smoke"
+      - name: All scenarios (started by hand)
+        if: github.event_name == 'workflow_dispatch'
+        run: mvn -B -ntp test -Dheadless=true
+      - name: Log of the practice API
+        if: failure()
+        run: docker compose -f qapractice-api/docker-compose.yml logs --tail 100
+      - name: Cucumber report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cucumber-report
+          path: target/cucumber-report.html
+          if-no-files-found: ignore
+          retention-days: 14
