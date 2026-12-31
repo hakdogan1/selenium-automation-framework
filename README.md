@@ -23,6 +23,17 @@ UI, API and database tests for [QA Practice](https://qapractice.hakdogan.com) wi
 
 The UI scenarios use the website. All other scenarios use only the API on your computer, never the one on the internet. In the Full Stack scenarios, Selenium sends the requests of the website to it.
 
+## Run the tests on GitHub
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`:
+
+1. Starts the practice API and its database in Docker with new demo data
+2. Compiles the code with Java 25
+3. Runs all API and database scenarios, and the `@smoke` scenarios of the pages
+4. Keeps the Cucumber report for 14 days: open the run and download `cucumber-report`
+
+To run all scenarios, start it by hand: Actions → CI → Run workflow.
+
 ## Run the tests on Jenkins
 
 `Jenkinsfile` runs the same tests on a Linux agent with Docker:
