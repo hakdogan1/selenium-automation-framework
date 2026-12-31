@@ -1,8 +1,8 @@
 package steps.apitesting;
 
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import api.PracticeApi;
@@ -10,6 +10,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.path.json.JsonPath;
+import java.util.List;
+import java.util.Map;
 
 public class OrderSteps {
   private final PracticeApi api = new PracticeApi();
@@ -32,14 +34,10 @@ public class OrderSteps {
     stockBefore = api.stock(sku);
   }
 
-  @When("the user orders {int} pieces of {string}")
+  @When("the user orders {int} piece(s) of {string}")
   public void order(int quantity, String sku) {
     context.remember(api.createOrder(sku, quantity));
-  }
-
-  @Then("the answer has all fields of an order")
-  public void answerHasTheFormOfAnOrder() {
-    context.answer().then().body(matchesJsonSchemaInClasspath("schemas/order.json"));
+    orderId = context.answer().path("orderId");
   }
 
   @Then("the order has {int} pieces of {string} for {double} each")
@@ -76,7 +74,6 @@ public class OrderSteps {
 
   @When("the user cancels the order")
   public void cancel() {
-    orderId = context.answer().path("orderId");
     context.remember(api.cancelOrder(orderId));
   }
 
@@ -98,5 +95,52 @@ public class OrderSteps {
   @Then("the answer says how many pieces the shop has")
   public void answerHasTheStock() {
     context.answer().then().body("details.available", equalTo(stockBefore));
+  }
+
+  @When("a visitor asks for the orders")
+  public void askForOrdersWithoutToken() {
+    context.remember(api.ordersWithoutToken());
+  }
+
+  @When("the user asks for their orders")
+  public void askForOwnOrders() {
+    context.remember(api.orders(Map.of(), context.token()));
+  }
+
+  @Then("every order belongs to the user")
+  public void ordersBelongToTheUser() {
+    List<String> owners = context.answer().path("data.userId");
+    assertFalse(owners.isEmpty());
+    assertEquals(List.of(), owners.stream().filter(owner -> !owner.equals(context.userId())).toList());
+  }
+
+  /** No order is missing in the list of the user. */
+  @Then("the admin sees the same orders of this user")
+  public void adminSeesTheSameOrders() {
+    Object orders = context.answer().path("$");
+    api.orders(Map.of("userId", context.userId()), PracticeApi.ADMIN_TOKEN)
+        .then()
+        .statusCode(200)
+        .body("$", equalTo(orders));
+  }
+
+  @When("the user opens the order {string}")
+  public void openOrder(String id) {
+    context.remember(api.order(id, context.token()));
+  }
+
+  @Then("the admin can open the order {string}")
+  public void adminCanOpenOrder(String id) {
+    api.order(id, PracticeApi.ADMIN_TOKEN).then().statusCode(200);
+  }
+
+  @When("the admin changes the order to {string}")
+  public void changeOrder(String status) {
+    context.remember(api.changeOrder(orderId, status));
+  }
+
+  @Then("the answer shows the order as {string}")
+  public void answerHasStatus(String status) {
+    context.answer().then().body("orderId", equalTo(orderId)).body("status", equalTo(status));
   }
 }

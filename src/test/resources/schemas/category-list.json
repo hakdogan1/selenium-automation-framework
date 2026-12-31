@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Category list",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "parent", "productCount"],
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "parent": { "type": ["string", "null"] },
+          "productCount": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

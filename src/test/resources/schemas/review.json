@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "userId", "sku", "rating", "comment", "createdAt"],
+  "properties": {
+    "id": { "type": "integer" },
+    "userId": { "type": "string", "pattern": "^u-[0-9]+$" },
+    "sku": { "type": "string" },
+    "rating": { "type": "integer" },
+    "comment": { "type": ["string", "null"] },
+    "createdAt": { "type": "string" }
+  }
+}

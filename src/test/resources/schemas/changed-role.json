@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Changed role",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "role", "updatedAt", "updatedBy"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^u-[0-9]+$" },
+    "role": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "updatedBy": { "type": "string" }
+  }
+}

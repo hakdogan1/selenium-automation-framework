@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review list",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data", "total", "averageRating"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "firstName", "rating", "comment", "createdAt"],
+        "properties": {
+          "id": { "type": "integer" },
+          "firstName": { "type": "string" },
+          "rating": { "type": "integer" },
+          "comment": { "type": ["string", "null"] },
+          "createdAt": { "type": "string" }
+        }
+      }
+    },
+    "total": { "type": "integer" },
+    "averageRating": { "type": ["number", "null"] }
+  }
+}
