@@ -31,6 +31,8 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
+      - name: The numbers in test-counts.json are right
+        run: java ci/TestCounts.java
       - name: Compile
         run: mvn -B -ntp clean test-compile
       - name: API, database and smoke scenarios
